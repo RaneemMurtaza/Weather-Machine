@@ -26,6 +26,28 @@ LightningEffect::LightningEffect(int screenW, int screenH, float groundLevelY)
         PlaySound(thunder);                   // play the thunder immediately
     }//PlaySound=raylib func
 }
+LightningEffect::LightningEffect(int screenW, int screenH, float groundLevelY, float targetX)
+    : WeatherEffect(screenW, screenH, groundLevelY, FLASH_TIME + SCORCH_TIME, 1.0f),
+      strikePoint{ 0.0f, 0.0f },
+      thunder(),
+      soundLoaded(false) {
+
+    float x = targetX;
+    if (x < 80.0f) x = 80.0f;
+    if (x > screenWidth - 80.0f) x = (float)(screenWidth - 80);
+
+    lastStrikeX = x;
+    strikePoint = { x, groundY };
+    totalStrikes++;
+
+    buildBolt();
+
+    thunder = LoadSound("assets/audio/thunder.wav");
+    soundLoaded = thunder.frameCount > 0;
+    if (soundLoaded) {
+        PlaySound(thunder);
+    }
+}
 
 LightningEffect::~LightningEffect() {
     if (soundLoaded) {

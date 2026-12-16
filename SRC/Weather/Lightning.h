@@ -21,6 +21,7 @@ private:
 
 public:
     LightningEffect(int screenW, int screenH, float groundLevelY);
+    LightningEffect(int screenW, int screenH, float groundLevelY, float targetX);
 
     ~LightningEffect() override;              // frees the sound when the effect is deleted
 

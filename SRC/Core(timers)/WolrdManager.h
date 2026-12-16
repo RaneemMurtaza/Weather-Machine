@@ -36,6 +36,8 @@ private:
 public:
     WorldManager(int width, int height, float groundLevelY); // sets up the world size
 
+    float getWeatherIntensity() const;        // read the intensity of the active weather
+
     void addWeather(std::unique_ptr<WeatherEffect> effect);  
     // called when a button is clicked(takes a smart pointer to a WeatherEffect object)
 

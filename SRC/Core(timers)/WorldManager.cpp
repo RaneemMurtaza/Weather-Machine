@@ -15,7 +15,15 @@ WorldManager::WorldManager(int width, int height, float groundLevelY)
         stars.push_back(Vector2{ x, y });                             
          // Instantiate a Vector2 type object and store it in 'stars' using push_back() (so the star positions persist)
     }
-} 
+}
+
+float WorldManager::getWeatherIntensity() const {
+    if (weatherEffects.empty()) {               // no weather running right now
+        return 0.0f;                            // show 0.00 when nothing is active
+    }
+    
+    return weatherEffects.front()->getIntensity();   // return the first active weather's intensity
+}
 
 void WorldManager::addWeather(std::unique_ptr<WeatherEffect> effect) {
     weatherEffects.push_back(std::move(effect));  
